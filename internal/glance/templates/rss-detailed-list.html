@@ -20,6 +20,11 @@
                 <li class="min-width-0">
                     <a class="block text-truncate" href="{{ .ChannelURL }}" target="_blank" rel="noreferrer">{{ .ChannelName }}</a>
                 </li>
+                {{ if .ShowArchiveURL }}
+                    <li class="min-width-0 text-truncate">
+                        <a href="https://archive.is/{{ .Link }}">Archive</a>
+                    </li>
+                {{ end }}
             </ul>
             {{ if ne "" .Description }}
             <p class="rss-detailed-description text-truncate-2-lines margin-top-10">{{ .Description }}</p>

@@ -126,6 +126,7 @@ type rssFeedItem struct {
 	Categories  []string
 	Description string
 	PublishedAt time.Time
+	ShowArchiveURL bool
 }
 
 type rssFeedRequest struct {
@@ -139,6 +140,7 @@ type rssFeedRequest struct {
 	Headers             map[string]string `yaml:"headers"`
 	IsDetailed          bool              `yaml:"-"`
 	ExcludeFilters	    []rssExcludeFilter	`yaml:"filters"`
+	ShowArchiveURL		bool			  `yaml:"show-archive"`
 }
 
 type rssExcludeFilter struct {
@@ -368,6 +370,7 @@ func (widget *rssWidget) fetchItemsFromFeedTask(request rssFeedRequest) ([]rssFe
 			slog.Debug("Feed filters", "filters", request.ExcludeFilters)
 		}
 
+		rssItem.ShowArchiveURL = request.ShowArchiveURL
 
 		items = append(items, rssItem)
 	}
